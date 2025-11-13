@@ -1,0 +1,10 @@
+date,product_id,product_name,warehouse,units_sold
+2024-01-01,101,Laptop,Warehouse_A,120
+2024-01-01,102,Phone,Warehouse_A,300
+2024-01-01,103,Tablet,Warehouse_B,150
+2024-02-01,101,Laptop,Warehouse_A,140
+2024-02-01,102,Phone,Warehouse_A,280
+2024-02-01,103,Tablet,Warehouse_B,170
+2024-03-01,101,Laptop,Warehouse_A,135
+2024-03-01,102,Phone,Warehouse_A,310
+2024-03-01,103,Tablet,Warehouse_B,160

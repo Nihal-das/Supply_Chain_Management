@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictions</title>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body class="p-4">
+    <div class="container">
+        <h1>Prediction Results</h1>
+
+        {% for table in tables %}
+            {{ table|safe }}
+        {% endfor %}
+
+        <a href="{{ file_saved }}" class="btn btn-success mt-3" download>Download Full CSV</a>
+        <a href="{% url 'forecast_index' %}" class="btn btn-secondary mt-3">Upload Another File</a>
+
+        <h3 class="mt-5">Prediction Chart</h3>
+        <div id="chart"></div>
+        <script>
+            let predictions = {{ predictions|safe }};
+            let trace = {
+                y: predictions,
+                type: 'bar',
+                marker: { color: 'steelblue' }
+            };
+            const layout = {
+                title: 'Predicted Orders',
+                xaxis: { title: 'Row Index' },
+                yaxis: { title: 'Predicted Orders' }
+            };
+            Plotly.newPlot('chart', [trace], layout);
+        </script>
+    </div>
+</body>
+</html>
